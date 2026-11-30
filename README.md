@@ -1,7 +1,7 @@
 <div align="center">
   <img src="icon.png" alt="FlashlightDNS Logo" width="128" height="128">
   <h1>FlashlightDNS</h1>
-  <p><b>Lightweight, ultra-fast SmartDNS client & custom local DPI Bypass tool for Android and Desktop</b></p>
+  <p><b>Lightweight, ultra-fast SmartDNS client & custom local DPI Bypass tool for Android</b></p>
   <p>Created by <b>LASER Software</b> • Version <b>1.0.0</b></p>
 </div>
 
