@@ -56,7 +56,7 @@
 
 * **Free to Use:** Anyone is free to download, install, and use **FlashlightDNS** completely free of charge.
 * **Modifications & Derivative Works:** Modifying the source code, creating custom builds/addons, and developing new applications based on this project are **allowed**, provided that:
-  1. You credit the original author (**LASER Software**) in your app's credits/about section or repository description.
+  1. You credit the original author (**LASER Software**) in your app's credits/about section or repository description and and leave the standard screensaver (or make your own with the LASER Software logo).
   2. You include a clear notice stating: **"Based on FlashlightDNS"**.
 
 ---
