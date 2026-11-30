@@ -1,56 +1,66 @@
-# FlashlightDNS 1.0.0
-
-**Created by LASER Software**
-
-A simple, lightweight utility for connecting to public encrypted DNS servers on Android. Built with Python and Kivy.
-
-## Features
-* **Lightweight & Fast:** Minimal storage footprint and ultra-low RAM usage in the background.
-* **Network Diagnostics:** Displays connection type, ISP (Provider), country, region, city, local/public IPv4/IPv6 addresses, and approximate coordinates.
-* **Encrypted DNS:** Supports DNS-over-TLS (DoT) with automatic fallback to standard UDP DNS for unstable or slow mobile networks.
-* **Color-Coded Terminal UI:** Clean, easy-to-read interface with quick command controls (`start`, `1-4`, `0`).
-
-## Supported DNS Servers
-1. **Comss.one DNS** — Fast Russian servers with built-in SNI proxy for bypassing geo-restrictions.
-2. **Quad9** — High reliability and security against malicious domains.
-3. **Xbox DNS** — Optimized for gaming services and bypassing regional blocks.
-4. **Control D** — Fast unfiltered DNS resolver.
-
-## How to Use
-1. Launch **FlashlightDNS** on your Android device.
-2. Type `start` and press Enter to load network diagnostics and the server list.
-3. Enter a number from `1` to `4` to connect to your chosen DNS server.
-4. Once connected (`done`), the local DNS proxy runs in the background on `127.0.0.1` (port `10553` or next available). Use a local VPN/DNS app (such as *PersonalDNSfilter* or *Nebulo*) to route device traffic to this local address.
-5. Enter `0` at any time to stop the DNS proxy.
-
-## License
-This project is open-source and free to use. When creating derivative works, you must credit **LASER Software** as the original author. Commercial distribution or claiming authorship is prohibited.
+<div align="center">
+  <img src="icon.png" alt="FlashlightDNS Logo" width="128" height="128">
+  <h1>FlashlightDNS</h1>
+  <p><b>Lightweight, ultra-fast SmartDNS client & custom local DPI Bypass tool for Android and Desktop</b></p>
+  <p>Created by <b>LASER Software</b> • Version <b>1.0.0</b></p>
+</div>
 
 ---
 
-# FlashlightDNS 1.0.0 (Русская версия)
+### Overview
 
-**Создано LASER Software**
+**FlashlightDNS** is a minimalist, high-performance console-style networking utility written in pure Python and Kivy. Designed to run smoothly even on older or low-RAM Android devices, it combines encrypted **DNS-over-TLS (DoT)** routing with our custom built-in **M1V1super (Model 1 Version 1 Super)** local **TLS Fragmenter (DPI Bypass)** to ensure fast, private, and unrestricted access to the web without relying on heavy third-party VPN apps or external servers.
 
-Простая и сверхлегкая утилита для подключения к публичным DNS-серверам на Android. Написана на Python с использованием Kivy.
+---
 
-## Возможности
-* **Минимальный вес:** Занимает минимум места и почти не расходует оперативную память (ОЗУ) в фоновом режиме.
-* **Диагностика сети:** Показывает тип подключения, провайдера, страну, регион, город, локальный и публичный IP-адреса (IPv4/IPv6), а также координаты узла связи.
-* **Надежное соединение:** Использует шифрованный протокол DNS-over-TLS (DoT) с автоматическим переходом на быстрый UDP-запрос при слабом мобильном интернете.
-* **Удобный интерфейс:** Цветовая индикация статусов и простое управление командами (`start`, `1-4`, `0`).
+### Key Features
 
-## Поддерживаемые DNS-серверы
-1. **Comss.one DNS** — Быстрые серверы с встроенным SNI-прокси для обхода геоблокировок.
-2. **Quad9** — Высокая стабильность работы и защита от вредоносных сайтов.
-3. **Xbox DNS** — Оптимизирован для игровых сервисов и обхода региональных ограничений.
-4. **Control D** — Быстрый DNS без фильтрации.
+* **Custom Built-in DPI Bypass — `M1V1super` (`mv11s`):** Powered by our proprietary **M1V1super (Model 1 Version 1 Super)** local **TLS ClientHello Fragmenter** (`127.0.0.1:10808`) paired with **Control D Uncensored SmartDNS (with AdBlock)** to bypass Deep Packet Inspection at full connection speed.
+* **11 Pre-configured DNS Providers:** Instant switching between SmartDNS, Ad-blocking, and privacy-focused resolvers (`Comss.one`, `Control D`, `Xbox DNS`, `AdGuard`, `Cloudflare`, `Quad9`, `Mullvad`, `Google`, `OpenDNS`, `NextDNS`, `Yandex Safe`).
+* **Double Verification Handshake:** Every connection undergoes a two-step packet verification (`1/2` -> `2/2`) with a 20-second timeout tolerance before binding local ports.
+* **Integrity Boot Check:** Verifies core runtime modules, DNS/DPI endpoints, and loopback bindings upon startup.
+* **Comprehensive Device & Network Telemetry:** Displays real-time hardware stats (device model, Android API, battery level/temp, free RAM), cellular radio generation (`5G NR / 4G LTE / 3G`), cell tower ID (`CID / TAC / PLMN`), Wi-Fi status, ISP/ASN, IPv4/IPv6, and geolocation.
+* **Instant Privacy Mode (`hide network info`):** Masks all sensitive device and IP telemetry on screen with a single command.
+* **Zero-Bloat Architecture:** Uses pure Python standard sockets and aggressive garbage collection (`gc`) for minimal memory footprint.
 
-## Как пользоваться
-1. Запустите **FlashlightDNS** на вашем Android-устройстве.
-2. Введите `start` и нажмите Enter, чтобы загрузить информацию о сети и список серверов.
-3. Введите цифру от `1` до `4` для подключения к выбранному DNS.
-4. После успешного подключения (`done`) локальный DNS-прокси запустится в фоне на адресе `127.0.0.1` (порт `10553` или следующий свободный). Укажите этот адрес в любом локальном DNS-клиенте без root-прав (например, *PersonalDNSfilter* или *Nebulo*), чтобы направить трафик телефона через прокси.
-5. Введите `0` в любой момент, чтобы отключить DNS.
+---
 
-про лицензию читайте выше на английском
+### Available Commands
+
+| Command | Description |
+| :--- | :--- |
+| `start` | Initializes telemetry scan and opens the main connection menu |
+| `1` – `11` | Connects to the selected DNS-over-TLS server (`127.0.0.1:10553`) |
+| `M1V1super` or `mv11s` | Activates our custom **M1V1super (Model 1 Version 1 Super)** DPI Bypass + Control D SmartDNS |
+| `0` | Safely stops the active DNS / DPI Bypass proxy and returns to the menu |
+| `hide network info` | Instantly redacts all sensitive network and hardware telemetry on screen |
+| `clear console` | Clears the terminal screen and resets the session |
+| `exit` | Closes all active sockets and cleanly exits the application |
+
+---
+
+### How to Use on Android
+
+1. Launch **FlashlightDNS** and type `start` in the top input bar.
+2. **For Custom DPI Bypass (`M1V1super` / `mv11s`):**
+   * Enter `mv11s` (or `M1V1super`) and wait for `Double Verification PASSED (2/2)`.
+   * Open your Android **Wi-Fi Settings** -> Modify current network -> **Advanced** -> **Proxy: Manual**.
+   * Set Proxy hostname to **`127.0.0.1`** and Proxy port to **`10808`**.
+3. **For Standard Encrypted DNS (`1`–`11`):**
+   * Select any server number (`1`–`11`) to start the local DoT resolver on **`127.0.0.1:10553`**.
+   * Route device DNS traffic to `127.0.0.1:10553` using any local DNS forwarder (such as *Nebulo* or *PersonalDNSfilter*).
+
+---
+
+### License & Terms of Use
+
+* **Free to Use:** Anyone is free to download, install, and use **FlashlightDNS** completely free of charge.
+* **Modifications & Derivative Works:** Modifying the source code, creating custom builds/addons, and developing new applications based on this project are **allowed**, provided that:
+  1. You credit the original author (**LASER Software**) in your app's credits/about section or repository description.
+  2. You include a clear notice stating: **"Based on FlashlightDNS"**.
+
+---
+
+### Disclaimer
+
+This project is created purely as a **hobbyist / enthusiast tool** intended solely for **enhancing personal network privacy** and educational diagnostics. The author (**LASER Software**) bears no responsibility for how third parties use or modify this software.
